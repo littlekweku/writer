@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Emekel Writer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <div>
+          <strong>emekel</strong>
+          <small>OFFICE · WRITER</small>
+        </div>
+      </div>
+
+      <button class="new-btn" id="newDoc">＋ New document</button>
+      <button class="new-btn hidden" id="installBtn">⬇ Install app</button>
+
+      <p class="side-heading">WORKSPACE</p>
+      <button class="nav active" data-view="documents">▤ My documents</button>
+      <button class="nav" data-view="recent">◷ Recent</button>
+      <button class="nav" data-view="starred">☆ Starred</button>
+      <button class="nav" data-view="trash">🗑 Trash</button>
+
+      <p class="side-heading">YOUR SPACE</p>
+      <div class="storage">
+        <span>▣</span>
+        <div><strong>On this device</strong><small>Local documents</small></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <span class="online-dot"></span>
+        <small>Local saving enabled</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div class="breadcrumb">Emekel Office / <strong id="breadcrumb">My documents</strong></div>
+        <div class="top-actions">
+          <span id="saveStatus">● Saved</span>
+          <button id="openFile" class="icon-btn" title="Open a file">↥ Open</button>
+        </div>
+      </header>
+
+      <section id="home" class="home">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">YOUR WRITING SPACE</p>
+            <h1>Good work starts here.</h1>
+            <p>Create something worth keeping.</p>
+          </div>
+          <button class="primary" id="createDoc">＋ Create document</button>
+        </div>
+
+        <div class="section-title">
+          <h2 id="listTitle">Your documents</h2>
+          <span id="docCount">0 documents</span>
+        </div>
+
+        <div id="documents" class="document-grid"></div>
+
+        <div id="empty" class="empty">
+          <div class="empty-icon">▤</div>
+          <h3>Your workspace is ready</h3>
+          <p>Your documents will appear here. Create your first document and start writing.</p>
+          <button class="secondary" id="firstDoc">Create your first document</button>
+        </div>
+      </section>
+
+      <section id="editorView" class="editor-view hidden">
+        <div class="editor-header">
+          <div class="title-area">
+            <button id="backBtn" class="back">←</button>
+            <input id="docTitle" value="Untitled document">
+            <span class="format-label">Emekel Writer</span>
+          </div>
+          <div class="editor-actions">
+            <button id="exportBtn" class="secondary">Export HTML</button>
+            <button id="checkBtn" class="primary small">Check document</button>
+          </div>
+        </div>
+
+        <div class="toolbar-tabs">
+          <button class="tab" data-toolbar="fileTools">File</button>
+          <button class="tab active" data-toolbar="homeTools">Home</button>
+          <button class="tab" data-toolbar="insertTools">Insert</button>
+          <button class="tab" data-toolbar="layoutTools">Layout</button>
+          <button class="tab" data-toolbar="reviewTools">Review</button>
+        </div>
+
+        <div id="fileTools" class="toolbar hidden">
+          <button id="docxExport">⬇ Export DOCX</button>
+          <button id="exportHtml2">Export HTML</button>
+          <button id="saveVersionBtn">◉ Save version</button>
+          <button id="historyBtn">↺ Version history</button>
+          <button id="originalBtn" class="hidden">Original file</button>
+        </div>
+
+        <div id="homeTools" class="toolbar">
+          <select id="styleSelect">
+            <option value="p">Normal text</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="blockquote">Quote</option>
+          </select>
+          <select id="sizeSelect">
+            <option value="3">12</option>
+            <option value="4" selected>14</option>
+            <option value="5">18</option>
+            <option value="6">24</option>
+            <option value="7">32</option>
+          </select>
+          <span class="separator"></span>
+          <button data-cmd="bold"><b>B</b></button>
+          <button data-cmd="italic"><i>I</i></button>
+          <button data-cmd="underline"><u>U</u></button>
+          <button data-cmd="strikeThrough">S̶</button>
+          <span class="separator"></span>
+          <button data-cmd="justifyLeft">☰</button>
+          <button data-cmd="justifyCenter">≡</button>
+          <button data-cmd="justifyRight">☷</button>
+          <button data-cmd="insertUnorderedList">• List</button>
+          <button data-cmd="insertOrderedList">1. List</button>
+          <span class="separator"></span>
+          <button data-cmd="undo">↶</button>
+          <button data-cmd="redo">↷</button>
+        </div>
+
+        <div id="insertTools" class="toolbar hidden">
+          <button id="addTable">▦ Table</button>
+          <button id="addImage">▧ Image</button>
+          <button id="addLink">↗ Link</button>
+          <button id="addBreak">↵ Page break</button>
+        </div>
+
+        <div id="layoutTools" class="toolbar hidden">
+          <span>View:</span>
+          <button class="mode active" data-mode="page">▤ Page mode</button>
+          <button class="mode" data-mode="flow">≋ Flow mode</button>
+        </div>
+
+        <div id="reviewTools" class="toolbar hidden">
+          <button id="wordCountBtn">Word count</button>
+          <button id="healthBtn">Full check</button>
+          <button id="checkFileBtn">Check a DOCX file…</button>
+        </div>
+
+        <div class="workspace">
+          <aside class="outline">
+            <p class="panel-heading">DOCUMENT OUTLINE</p>
+            <div id="outline">
+              <small>Headings will appear here.</small>
+            </div>
+            <p class="panel-heading tools-heading">DOCUMENT TOOLS</p>
+            <button id="outlineCount">◷ Word count</button>
+            <button id="outlineHealth">◇ Document health</button>
+          </aside>
+
+          <div class="canvas">
+            <div id="page" class="page">
+              <div id="writingArea" contenteditable="true" spellcheck="true">
+                <h1>Welcome to Emekel Writer</h1>
+                <p>This is your writing space. Start typing, add headings, create tables and build something worth keeping.</p>
+                <p><br></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="right-panel">
+            <p class="panel-heading">DOCUMENT STATUS</p>
+            <div class="status-item">✓ <div><strong>Local saving</strong><small>Enabled</small></div></div>
+            <div class="status-item">✓ <div><strong>Recovery foundation</strong><small>Local snapshots</small></div></div>
+            <div class="status-item">✓ <div><strong>DOCX integrity check</strong><small>Available</small></div></div>
+
+            <p class="panel-heading tools-heading">QUICK INFO</p>
+            <div class="info"><span>Words</span><strong id="words">0</strong></div>
+            <div class="info"><span>Characters</span><strong id="characters">0</strong></div>
+            <div class="info"><span>Mode</span><strong id="modeLabel">Page</strong></div>
+          </aside>
+        </div>
+
+        <footer class="statusbar">
+          <span id="footerWords">0 words</span>
+          <span>English</span>
+          <span id="footerMode">Page mode</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" hidden accept=".txt,.html,.htm,.md,.docx">
+  <input type="file" id="imageInput" hidden accept="image/*">
+
+  <input type="file" id="integrityFile" hidden accept=".docx">
+
+  <dialog id="messageDialog">
+    <div class="dialog-header">
+      <strong id="dialogTitle">Document check</strong>
+      <button id="closeDialog">×</button>
+    </div>
+    <div id="dialogContent"></div>
+    <button id="okayBtn" class="primary">Okay</button>
+  </dialog>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/docx.umd.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
